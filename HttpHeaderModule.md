@@ -7,6 +7,7 @@ The HttpHeaderModule supports the following security headers (See [[Configuratio
 * X-Content-Type-Options
 * X-Download-Options
 * X-XSS-Protection
+* Content-Security-Policy
 * Experimental Content Security Policy headers
   * X-Content-Security-Policy/X-Content-Security-Policy-Report-Only
   * X-WebKit-CSP/X-WebKit-CSP-Report-Only
