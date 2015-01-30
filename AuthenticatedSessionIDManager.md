@@ -1,4 +1,3 @@
-# The AuthenticatedSessionIDManager
 The *NWebsec.SessionSecurity* library includes the *AuthenticatedSessionIDManager* which manages [[Authenticated session identifiers]]. Here are the nitty gritty details on how it works and an account of its security properties.
 
 ## Authenticated session IDs
