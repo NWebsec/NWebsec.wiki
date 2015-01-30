@@ -1,2 +1,26 @@
-The NWebsec docs will be moved to GitHub in the near future. Until then, please refer to the documentation on the old project site: <https://nwebsec.codeplex.com/documentation>.
+#NWebsec
 
+You'll find the NWebsec packages on NuGet:
+
+<https://nuget.org/packages/NWebsec/>
+<https://nuget.org/packages/NWebsec.Mvc/>
+<https://nuget.org/packages/NWebsec.Owin/>
+<https://nuget.org/packages/NWebsec.SessionSecurity/>
+<https://nuget.org/packages/NWebsec.AzureStartupTasks/>
+
+
+[[NWebsec]]/[[NWebsec.Mvc]] lets you remove version headers, control cache headers, stop potentially dangerous redirects, and set important security headers. If you're not sure what "security headers" are, check out this blog post: [Security through HTTP response headers](http://www.dotnetnoob.com/2012/09/security-through-http-response-headers.html).
+
+[[NWebsec.Owin]] provides OWIN middleware to stop potentially dangerous redirects and set important security headers.
+
+[[NWebsec.SessionSecurity]] improves ASP.NET session security. Read more about the improvements in the blog post [Ramping up ASP.NET session security](http://www.dotnetnoob.com/2013/07/ramping-up-aspnet-session-security.html).
+
+[[NWebsec.AzureStartupTasks]] helps you harden the TLS configuration for Azure web role instances. Learn why you need to harden the default TLS configuration in the blog post [Hardening Windows Server 2008/2012 and Azure SSL/TLS configuration](http://www.dotnetnoob.com/2013/10/hardening-windows-server-20082012-and.html).
+
+Did you now that the SDL requires countermeasures against session fixation attacks, and that certain security headers must set by your web application? No? See [[NWebsec and the SDL]] to learn more.
+
+Check out the [NWebsec demo site](http://www.nwebsec.com/) to see the headers and session security improvements in action.
+
+Consult the [[Documentation]] to see how it works.
+
+To keep up with new releases or to give feedback, find [@NWebsec](https://twitter.com/NWebsec) on Twitter. You can also get in touch at nwebsec (at) nwebsec (dot) com.

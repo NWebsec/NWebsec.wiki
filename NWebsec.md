@@ -21,4 +21,3 @@ Supported security headers are:
 * Content-Security-Policy / Content-Security-Policy-Report-Only
 * X-Content-Security-Policy / X-Content-Security-Policy-Report-Only
 * X-WebKit-CSP / X-WebKit-CSP-Report-Only
-

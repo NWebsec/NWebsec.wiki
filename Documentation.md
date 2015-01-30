@@ -1,0 +1,11 @@
+There are several libraries available, each with their own documentation.
+
+[[NWebsec]] lets you manage HTTP headers. It can remove version headers, as well as output various security HTTP headers.
+
+[[NWebsec.Mvc]] lets you manage HTTP security headers through MVC attributes.
+
+[[NWebsec.Owin]] lets you manage HTTP security headers through OWIN middleware.
+
+[[NWebsec.SessionSecurity]] improves ASP.NET session security with authenticated session identifiers.
+
+[[NWebsec.AzureStartupTasks]] includes an Azure startup task to harden TLS configuration on Azure web role instances.
