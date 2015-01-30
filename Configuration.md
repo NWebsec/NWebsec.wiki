@@ -1,4 +1,4 @@
-This is the documentation for NWebsec 3.x, you're strongly advised to upgrade if you're running an older version. If you're still running NWebsec 2.x you'll find the documentation [here ](https://nwebsec.codeplex.com/wikipage?title=Configuration&version=16). If you upgrade from version 2.x to 3.x, note that the `<suppressVersionHttpHeaders>` configuration setting is no longer supported.
+This is the documentation for NWebsec 3.x, you're strongly advised to upgrade if you're running an older version. If you're still running NWebsec 2.x you'll find the documentation [here](https://nwebsec.codeplex.com/wikipage?title=Configuration&version=16). If you upgrade from version 2.x to 3.x, note that the `<suppressVersionHttpHeaders>` configuration setting is no longer supported.
 
 Only the most basic configuration is added to web.config when installing the NWebsec library with the NuGet package manager. Here's an example of what's added to web.config:
 
