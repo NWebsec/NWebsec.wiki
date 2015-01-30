@@ -8,8 +8,8 @@ The HttpHeaderModule supports the following security headers (See [[Configuratio
 * X-Download-Options
 * X-XSS-Protection
 * Experimental Content Security Policy headers
-** X-Content-Security-Policy/X-Content-Security-Policy-Report-Only
-** X-WebKit-CSP/X-WebKit-CSP-Report-Only
+  * X-Content-Security-Policy/X-Content-Security-Policy-Report-Only
+  * X-WebKit-CSP/X-WebKit-CSP-Report-Only
 
 In addition to adding these headers, the HttpHeaderModule can suppress the common ASP.NET version headers:
 
