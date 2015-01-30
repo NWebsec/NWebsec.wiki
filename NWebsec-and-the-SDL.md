@@ -3,7 +3,7 @@ You might be familiar with Microsoft's [Security Development Lifecycle](http://m
 Many of the requirements and recommendations are concrete and actionable — this page lists the SDL requirements that NWebsec will help you fulfill (the others you'll have to take care of yourself #kthxbai :).
 
 These requirements are from the _SDL Process Guidance Version 5.2 released May 23, 2012_.
-----
+
 ## Session fixation
 From *Phase Two Design, Security Recommendations:*
 
@@ -22,7 +22,6 @@ From *Phase Two Design, Security Recommendations:*
 
 See [[Configuring security headers]] to let NWebsec add this header for you.
 
-----
 ## The X-Content-Type-Options header
 From *Phase Three Implementation. Security Requirements:*
 
@@ -30,7 +29,6 @@ From *Phase Three Implementation. Security Requirements:*
 
 See [[Configuring security headers]] to let NWebsec add this header for you.
 
-----
 ## The X-Content-Security-Policy header
 From *Phase Three Implementation. Security Recommendations:*
 
@@ -38,7 +36,6 @@ From *Phase Three Implementation. Security Recommendations:*
 
 See [[Configuring Content Security Policy]] to let NWebsec add this header for you — CSP will disable all these JavaScript functions (see the _script-src_ directive in section 4.2 of the [CSP specification](http://www.w3.org/TR/CSP/#script-src)).
 
-----
 ## The X-Frame-Options header
 From *Phase Three Implementation. Security Recommendations:*
 
@@ -48,7 +45,6 @@ From *Phase Three Implementation. Security Recommendations:*
 
 See [[Configuring security headers]] to let NWebsec add this header for you. Also remember that you need to take care of the "frame-breaker" script to fully meet this requirement.
 
-----
 ## Redirect validation
 From *Phase Three Implementation. Security Requirements:*
 
