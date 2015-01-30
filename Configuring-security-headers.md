@@ -1,7 +1,7 @@
 Here's the complete overview of how the http headers are configured, and what the output will be.
 
-* [#X-Frame-Options]
-* [#Strict-Transport-Security]
+* [X-Frame-Options](#X-Frame-Options)
+* [Strict-Transport-Security](#Strict-Transport-Security)
 * [#X-Content-Type-Options]
 * [#X-Download-Options]
 * [#X-XSS-Protection]
