@@ -1,4 +1,4 @@
-This is the documentation for NWebsec 3.x, you're strongly advised to upgrade if you're running an older version. If you're still running NWebsec 2.x you'll find the documentation [url:here|https://nwebsec.codeplex.com/wikipage?title=Configuration&version=16]. If you upgrade from version 2.x to 3.x, note that the `<suppressVersionHttpHeaders>` configuration setting is no longer supported.
+This is the documentation for NWebsec 3.x, you're strongly advised to upgrade if you're running an older version. If you're still running NWebsec 2.x you'll find the documentation [here ](https://nwebsec.codeplex.com/wikipage?title=Configuration&version=16). If you upgrade from version 2.x to 3.x, note that the `<suppressVersionHttpHeaders>` configuration setting is no longer supported.
 
 Only the most basic configuration is added to web.config when installing the NWebsec library with the NuGet package manager. Here's an example of what's added to web.config:
 
@@ -38,7 +38,8 @@ Only the most basic configuration is added to web.config when installing the NWe
 
 The NWebsec config section is declared, the module is loaded, custom http headers will be cleared, the NWebsec configuration directory is declared as a hidden segment, and an empty NWebsec configuration section is added.
 
-You'll probably notice that configuration is also added to the `<system.webserver>` section in order to load the NWebsec _httpHeaderModule_ . If you're running on IIS 6 or in Classic Pipeline Mode you will have to do some manual changes to your web.config to load the module, see [#iis-6-or-iis-7-classic-pipeline-mode].
+You'll probably notice that configuration is also added to the `<system.webserver>` section in order to load the NWebsec _httpHeaderModule_ . If you're running on IIS 6 or in Classic Pipeline Mode you will have to do some manual changes to your web.config to load the module, see [IIS 6 or IIS 7 Classic Pipeline Mode
+](#iis-6-or-iis-7-classic-pipeline-mode).
 
 The configuration schema gives you intellisense for all NWebsec configuration elements, so feel free to start of with the empty section and add the security headers you need.
 
