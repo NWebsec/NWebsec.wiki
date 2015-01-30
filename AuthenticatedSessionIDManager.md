@@ -5,21 +5,22 @@ The *NWebsec.SessionSecurity* library includes the *AuthenticatedSessionIDManage
 Authenticated session IDs are tied to the user through a Message Authentication Code (MAC). They're created in the following way:
 
 "|| denotes concatenation."  
-The key is 256 bits, derived from configured key (see [[#key-management]]).
+The key is 256 bits, derived from configured key (see [Key management](#key-management)).
 
 
-# 16 random bytes (128 bit) are generated with the RngCryptoServiceProvider, denoted randomID
-# The MAC is calculated over the username and randomID: mac = HMAC-Sha256(key, username || randomID)
-# The mac is appended to the randomID: binarySessionID = randomID || mac
-# The sessionID is the Base64 encoded binarySessionID: sessionID = Base64Encode(binarySessionID)
+1. 16 random bytes (128 bit) are generated with the RngCryptoServiceProvider, denoted randomID
+1. The MAC is calculated over the username and randomID: mac = HMAC-Sha256(key, username || randomID)
+1. The mac is appended to the randomID: binarySessionID = randomID || mac
+1. The sessionID is the Base64 encoded binarySessionID: sessionID = Base64Encode(binarySessionID)
+
 Validation of authenticated session IDs follows a similar pattern:
 
-# Check that the length of the received sessionID is correct (16+32 bytes)
-# Get the first 16 bytes of the received sessionID value, denoted receivedID.
-# Get the next 32 bytes of the received sessionID value, denoted receivedMac.
-# A MAC is calculated over the username and receivedID: mac = HMAC-Sha256(key, username || receivedID)
-# The mac is compared to the receivedMac: result = mac == receivedMac
-* Care has been taken to compare the mac in constant time to avoid timing attacks.
+1. Check that the length of the received sessionID is correct (16+32 bytes)
+1. Get the first 16 bytes of the received sessionID value, denoted receivedID.
+1. Get the next 32 bytes of the received sessionID value, denoted receivedMac.
+1. A MAC is calculated over the username and receivedID: mac = HMAC-Sha256(key, username || receivedID)
+1. The mac is compared to the receivedMac: result = mac == receivedMac
+  * Care has been taken to compare the mac in constant time to avoid timing attacks.
 
 ## Security
 By using a MAC (which relies on a secret key) calculated over a random ID and the username, it is unfeasible for an attacker to guess a valid session ID for another user. Also, an attacker cannot obtain session IDs from the application that would be valid for another user. They would only be valid for the attacker while she's logged on.
@@ -36,17 +37,18 @@ NWebsec.SessionSecurity contains an implementation of the NIST SP800-108 counter
 ## Authenticated IDs vs. traditional IDs
 A design criteria for the AuthenticatedSessionIDManager is that it under no circumstance should offer less security than the traditional ASP.NET SessionIDManager. Considering the Authenticated Session IDs are generated as such:
 
->key = 256 random bits from a cryptographically strong RNG
->randomID = 128 random bits from a cryptographically strong RNG
->username = some string
->sessionID = Base64Encode(randomID || HMACSHA256(key, username || randomID))
+>
+key = 256 random bits from a cryptographically strong RNG  
+randomID = 128 random bits from a cryptographically strong RNG  
+username = some string  
+sessionID = Base64Encode(randomID || HMACSHA256(key, username || randomID))
 
 We'll have a look at how these session IDs compare to the traditional ASP.NET session IDs.
 
 ### Keyspace and randomness
-Traditional ASP.NET [session IDs](http://msdn.microsoft.com/en-us/library/system.web.sessionstate.sessionidmanager.createsessionid.aspx) are 24 characters long, encoded with a character set that includes a-z and 0-5. Since the character set contains 32 characters, each character in the session ID represents a five bit value. 24 characters representing five bits each yields a 120-bit session ID. Consequently, the session ID key space (number of possible session IDs) is 2^^120^^ for ASP.NET session IDs.
+Traditional ASP.NET [session IDs](http://msdn.microsoft.com/en-us/library/system.web.sessionstate.sessionidmanager.createsessionid.aspx) are 24 characters long, encoded with a character set that includes a-z and 0-5. Since the character set contains 32 characters, each character in the session ID represents a five bit value. 24 characters representing five bits each yields a 120-bit session ID. Consequently, the session ID key space (number of possible session IDs) is 2<sup>120</sup> for ASP.NET session IDs.
 
-If we look at the edge case with a constant username we can determine the minimum key space for authenticated session IDs. The MAC is deterministic and does not add randomness, which means that the key space is determined by the randomID. Consequently, the key space in the edge case is 2^^128^^ for authenticated session IDs.  A keyspace of 2^^128^^ is much larger than one of 2^^120^^ so the AuthenticatedSessionIDManager holds up to the ASP.NET Session SessionIDManager in terms of the number of possible session IDs.
+If we look at the edge case with a constant username we can determine the minimum key space for authenticated session IDs. The MAC is deterministic and does not add randomness, which means that the key space is determined by the randomID. Consequently, the key space in the edge case is 2<sup>128</sup> for authenticated session IDs.  A keyspace of 2<sup>128</sup> is much larger than one of 2<sup>120</sup> so the AuthenticatedSessionIDManager holds up to the ASP.NET Session SessionIDManager in terms of the number of possible session IDs.
 
 You might consider the static username an odd case, but it's really not. If there's only one user in the system, this applies. Also, people (mis)use the framework in every (un)thinkable way, so it's a fair bet that someone out there decided it would be a good idea to shared the username between users, and differentiate them by other means. An example would be setting the username to "customer" and misuse that as a role, and keep the "logical" username in session.
 
@@ -55,7 +57,7 @@ If the username is constant, the session fixation protection will not be effecti
 In terms of randomness, both the ASP.NET SessionIDManager and the NWebsec AuthenticatedSessionIDManager use the [RNGCryptoServiceProvider](http://msdn.microsoft.com/en-us/library/system.security.cryptography.rngcryptoserviceprovider.aspx) as their source for random bits. There's not much more to say about that! You can expect the IDs to be random in either case. 
 
 ### Cryptographic security
-HMACSHA256 still holds up security wise, which means that you'll get a 256-bit security level as long as you provide a properly generated 256-bit key. The security level refers to how much work an attacker would have to put in to be guaranteed success in a key recovery attack, i.e. the attacker would have to run through all 2^^256^^ possible keys. On average, an attacker would have to try half the number of keys, which would be 2^^255^^. But don't worry, that's still a large number of keys (~5,79 * 10^^76^^).
+HMACSHA256 still holds up security wise, which means that you'll get a 256-bit security level as long as you provide a properly generated 256-bit key. The security level refers to how much work an attacker would have to put in to be guaranteed success in a key recovery attack, i.e. the attacker would have to run through all 2<sup>256</sup> possible keys. On average, an attacker would have to try half the number of keys, which would be 2<sup>255</sup>. But don't worry, that's still a large number of keys (~5,79 * 10<sup>76</sup>).
 
 Note that the security level is bound by the key you supply, so if you're using a 128-bit key, you'll get a 128-bit security level. Note that HMACSHA256 will hash keys longer than 256 bit, reducing them to a 256-bit key. So keys that are longer than 256 bit will not add to security (but they won't hurt security).
 
