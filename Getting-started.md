@@ -11,7 +11,7 @@ For non-MVC apps use the following:
 
     Install-Package NWebsec
 
-Alternatively, you can get the latest version of the assemblies under [releases](https://github.com/NWebsec/NWebsec/releases) if you want to add them by hand. In that case, refer to [[Configuration] to also edit the configuration by hand. 
+Alternatively, you can get the latest version of the assemblies under [releases](https://github.com/NWebsec/NWebsec/releases) if you want to add them by hand. In that case, refer to [[Configuration]] to also edit the configuration by hand. 
 
 Now it's time to start securing your application! It's good practice to remove the version headers added by ASP.NET and IIS, so you'd want to to _suppress version headers_ for your web application. The NuGet installation procedure will make some modifications to the web.config to disable version headers.
 
