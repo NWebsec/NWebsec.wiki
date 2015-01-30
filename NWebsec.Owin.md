@@ -17,4 +17,4 @@ NWebsec.Owin depends on the [OWIN NuGet package](http://www.nuget.org/packages/O
 
 Note that the middleware has been developed and tested under Katana.
 ## Documentation
-The middleware is documented alongside the web.config and MVC attributes. Refer to the [NWebsec] documentation for samples.
+The middleware is documented alongside the web.config and MVC attributes. Refer to the [[NWebsec]] documentation for samples.
