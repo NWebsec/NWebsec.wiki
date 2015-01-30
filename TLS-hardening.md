@@ -9,7 +9,7 @@ The recommended TLS configuration is likely to change over time, configuration f
 ### NWebsec.AzureStartupTasks 1.1.0
 TLS configuration in accordance with the SSL Labs TLS configuration guidance v. 1.3.
 
-Adds the new AES-GCM cipher suites introduced in the [url:Windows 8.1 and Windows Server 2012 R2 Update|http://support.microsoft.com/kb/2929781].
+Adds the new AES-GCM cipher suites introduced in the [Windows 8.1 and Windows Server 2012 R2 Update](http://support.microsoft.com/kb/2929781).
 
 Protocol support:
 * Disabled: SSL 2/3
