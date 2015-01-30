@@ -1,9 +1,9 @@
 It's considered good practice to remove the version number headers commonly emitted by IIS and ASP.NET applications, you've probably seen these before:
 
 >
-Server: Microsoft-IIS/8.0
-X-AspNetMvc-Version: 3.0
-X-AspNet-Version: 4.0.30319
+Server: Microsoft-IIS/8.0  
+X-AspNetMvc-Version: 3.0  
+X-AspNet-Version: 4.0.30319  
 X-Powered-By: ASP.NET
 
 NWebsec helps you suppress almost all of these version headers, i.e. all but the *Server: Microsoft-IIS/8.0* header.
@@ -32,7 +32,7 @@ Unfortunately, NWebsec no longer removes the "Server" header as of version 3.0. 
 
 Prior to version 3, NWebsec did its work in the _PreSendRequestHeaders_ event. From version 3, NWebsec uses different events to set headers to avoid issues with async requests. Consequently, the "Server header" can no longer be removed by NWebsec.
  
-Note that removing the "Server" header primarily saves you some bandwith, it's not that much of a security improvement. You can use a variety of fingerprinting techniques to detect the IIS version, see e.g. [url:Fingerprinting IIS](http://blogs.msdn.com/b/vijaysk/archive/2010/09/01/fingerprinting-iis.aspx).
+Note that removing the "Server" header primarily saves you some bandwith, it's not that much of a security improvement. You can use a variety of fingerprinting techniques to detect the IIS version, see e.g. [Fingerprinting IIS](http://blogs.msdn.com/b/vijaysk/archive/2010/09/01/fingerprinting-iis.aspx).
 
 If you're determined to remove the header, there are a few ways you can go about it.
 * If you have a load balancer/reverse proxy, it might be able to remove the "Server" header for you.
