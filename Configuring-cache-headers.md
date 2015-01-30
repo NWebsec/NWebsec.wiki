@@ -1,8 +1,10 @@
 Cache headers play an important role for your users' privacy if you're running a secure website. Browsers tend to cache web pages that the users loads, for easy retrieval and later display. Browser caching is an important mechanism to "speed up" up the Internet, to avoid having to fetch content that has not changed. 
 
-In short the browser can behave in two ways when it comes to caching. It could ask the server whether a resource has changed, if not it can simply redisplay the page it has stored in cache. The browser can send the server an If-Modified-Since header to achieve this.  
-Also, the browser can serve previously loaded pages directly from cache — without checking with the server whether the page has changed. This is a common behaviour when the user is navigating back and forth with the "Back" and "Forward" buttons in the browser.  
- You can read an excellent write-up on the issues related to browser cache and history on Opera's Yngve Pettersen's blog: [Introducing Cache Contexts, or: Why the browser does not know you are logged out](http://my.opera.com/yngve/blog/2007/02/27/introducing-cache-contexts-or-why-the).
+In short the browser can behave in two ways when it comes to caching. It could ask the server whether a resource has changed, if not it can simply redisplay the page it has stored in cache. The browser can send the server an If-Modified-Since header to achieve this.
+
+Also, the browser can serve previously loaded pages directly from cache — without checking with the server whether the page has changed. This is a common behaviour when the user is navigating back and forth with the "Back" and "Forward" buttons in the browser.
+
+You can read an excellent write-up on the issues related to browser cache and history on Opera's Yngve Pettersen's blog: [Introducing Cache Contexts, or: Why the browser does not know you are logged out](http://my.opera.com/yngve/blog/2007/02/27/introducing-cache-contexts-or-why-the).
 
 To instruct the browser to reload pages when the user is navigating with the back and forward buttons you can configure NWebsec to set the following headers: 
 
@@ -34,6 +36,7 @@ Enabling the no cache headers in config is a point of no return, as of NWebsec 3
 
 
 Or as an MVC filter:
+
 	public static void RegisterGlobalFilters(GlobalFilterCollection filters)
 	{
 	    filters.Add(new SetNoCacheHttpHeadersAttribute());
