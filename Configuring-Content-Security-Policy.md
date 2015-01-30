@@ -7,12 +7,12 @@ At the time of writing, CSP 1.0 is supported by most major browsers (Opera/Chrom
 A page's content security policy is set through the following headers:
 * **Content-Security-Policy** and **Content-Security-Policy-Report-Only**
 
-# CSP support in NWebsec
+## CSP support in NWebsec
 As of version 2.0.0 NWebsec emits the **Content-Security-Policy** header — with the option to also emit the now deprecated **X-Content-Security-Policy** and/or **X-WebKit-CSP** headers. 
 
 You should read this entire article to understand how CSP configuration is inherited and/or overridden in NWebsec. We'll start with a general introduction, and then move on to the configuration section and the MVC attributes.
 
-# CSP configuration
+## CSP configuration
 NWebsec emits the CSP header if CSP is enabled and one or more directives are configured — except for redirects and static content. The directives specified in [CSP 1.0](http://www.w3.org/TR/CSP/) are:
 * default-src — Specifies the default for other sources
 * script-src
@@ -47,7 +47,7 @@ You can also specify your own sources, in various formats specified by the [url:
 * https://www.nwebsec.com — You can of specify an absolute URI for a host (path has no effect though)
 NWebsec validates the configured sources and will let you know if something is wrong.
 
-## The built-in report handler
+### The built-in report handler
 If you configure the report-uri directive, the browser will report CSP violations to that URI (as JSON). The CSP standard includes an example of a [CSP violation report](http://www.w3.org/TR/CSP/#sample-violation-report). There are two things that make it a bit cumbersome to deal with these reports.
 * The report-uri must be a relative URI, so you might have to include a report handler in every one of your applications (unless they're running on the same domain).
 * The browser submits the violation report without session cookies. That means you need to poke a hole in your authorization rules to get the requests through.
@@ -70,7 +70,7 @@ The CSP standard actually defines two headers: Content-Security-Policy and Conte
 
 NWebsec lets you configure these headers independently so you can use one or the other, or both.
 
-## Configuring CSP through web.config
+### Configuring CSP through web.config
 You need to enable CSP,  and can specify whether to also emit any of the non-standard headers. Here's the relevant configuration line from the NWebsec [[Configuration]]: 
 
 ```xml
@@ -84,7 +84,7 @@ To use the report only header, you can use:
 ```
 
 You configure directives like you do for `<content-Security-Policy>`.
-## Directives in web.config
+### Directives in web.config
 CSP defines a list of directives, where each directive has a list with one or more source definitions, the configuration example includes common directives:
 
 ```xml
@@ -112,7 +112,7 @@ This config would give you the header:
 
 >Content-Security-Policy: default-src 'self'; script-src 'self' nwebsec.codeplex.com scripts.nwebsec.com; object-src 'none'; style-src 'self'; img-src 'self' images.nwebsec.com; media-src 'none'; frame-src 'none'; font-src 'none'; connect-src 'none'; frame-ancestors 'none'; report-uri /WebResource.axd?cspReport=true
 
-## Sources in web.config
+### Sources in web.config
 Each directive can have one or more sources. The special CSP sources are configured through attributes, while custom sources are added to a source collection. Here's an example where the script-src directive is configured with the special 'self' source, and two custom sources:
 
 ```xml
@@ -128,7 +128,7 @@ Here's an example where the special sources 'unsafe-eval' and 'unsafe-inline' ar
 <script-src unsafeEval="true" unsafeInline="true" />
 ```
 
-## Configuring CSP middleware
+### Configuring CSP middleware
 The [[NWebsec.Owin]] package includes CSP middleware. Here's an example of how you register the middleware in the OWIN startup class:
 
 ```c#
@@ -159,7 +159,7 @@ The [[NWebsec.Mvc]] package includes HtmlHelpers to add CSP 2 script and style n
 </style>
 ```
 
-## Configuring CSP through MVC attributes
+### Configuring CSP through MVC attributes
 The [[NWebsec.Mvc]] package also provides MVC attributes to configure the security headers. The CSP policy defined by the MVC attributes are overridden per directive, this aligns with how this works in the web.config. That means that you define your baseline policy in web.config, CSP middleware or through global filters, and you can easily override a particular directive on a controller or action.
 
 Here's an example. You can e.g. enable CSP, and register a directive as global filters:
