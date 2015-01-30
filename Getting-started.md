@@ -13,11 +13,13 @@ For non-MVC apps use the following:
 
 Alternatively, you can get the latest version of the assemblies under [releases](https://github.com/NWebsec/NWebsec/releases) if you want to add them by hand. In that case, refer to [[Configuration] to also edit the configuration by hand. 
 
-Now it's time to start securing your application! It's good practice to remove the version headers added by ASP.NET and IIS, so you'd want to to _suppress version headers_ for your web application. To avoid various attacks carried out through iframes, the _X-Frame-Options header_ should be enabled. MIME sniffing is a source to many problems, including security issues, so you'd want to run with the _X-Content-Type-Options header_.
+Now it's time to start securing your application! It's good practice to remove the version headers added by ASP.NET and IIS, so you'd want to to _suppress version headers_ for your web application. The NuGet installation procedure will make some modifications to the web.config to disable version headers.
+
+To avoid various attacks carried out through iframes, the _X-Frame-Options header_ should be enabled. MIME sniffing is a source to many problems, including security issues, so you'd want to run with the _X-Content-Type-Options header_.
 
 For applications that run over SSL/TLS, you should most definitely employ the _Strict-Transport-Security header_ — instructing the browser to interact with anything on your domain over a secured connection only.
 
-Unless your application needs to redirect users to arbitrary sites on the internet, you'd want _redirect validation_ enabled. There might be a few sites you'd want to whitelist for redirects, in particular if you use WIF or Google/Facebook/any other external authentication provider. Consult the [Configuration] docs if you run into trouble.
+Unless your application needs to redirect users to arbitrary sites on the internet, you'd want _redirect validation_ enabled. There might be a few sites you'd want to whitelist for redirects, in particular if you use WIF or Google/Facebook/any other external authentication provider. Consult the [[Configuration]] docs if you run into trouble.
 
 So, for an application running over http the following is a reasonable starting point for your web.config:
 
