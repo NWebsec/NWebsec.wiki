@@ -1,5 +1,4 @@
-# Authenticated session identifiers
-The NWebsec.SessionSecurity library offers protection against session fixation attacks on authenticated users in ASP.NET applications. Using the [AuthenticatedSessionIDManager], session IDs are tightly coupled with the identity of the logged in user. The result: Session IDs cannot be reused across users.
+The NWebsec.SessionSecurity library offers protection against session fixation attacks on authenticated users in ASP.NET applications. Using the [[AuthenticatedSessionIDManager]], session IDs are tightly coupled with the identity of the logged in user. The result: Session IDs cannot be reused across users.
 
 ## How it works
 The [[AuthenticatedSessionIDManager]] will check the following when creating/validating a session ID:
