@@ -21,22 +21,28 @@ This header can be configured in three ways:
 | policy="SameOrigin" | X-Frame-Options: SameOrigin |
 
 [[NWebsec]]: In web.config
- 
-	<x-Frame-Options policy="Disabled"/>
+
+```xml 
+<x-Frame-Options policy="Disabled"/>
+```
 
 [[NWebsec.Owin]]: Register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseXfo(options => options.SameOrigin());
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseXfo(options => options.SameOrigin());
+}
+```
 
 [[NWebsec.Mvc]]: As an MVC attribute, defaults to policy="Deny":
 
-	[XFrameOptions]
-	[XFrameOptions(Policy = XFrameOptionsPolicy.SameOrigin)]
+```c#
+[XFrameOptions]
+[XFrameOptions(Policy = XFrameOptionsPolicy.SameOrigin)]
+```
 
 The header is omitted for redirects.
 ----
@@ -58,19 +64,23 @@ There are four configuration options
 
 In web.config:
 
-	<strict-Transport-Security max-age="365" httpsOnly="true" />
-	<strict-Transport-Security max-age="00:30:00" includeSubdomains="true" httpsOnly="true"/>
-	<strict-Transport-Security max-age="365" includeSubdomains="true" httpsOnly="true" preload="true"/>
+```xml
+<strict-Transport-Security max-age="365" httpsOnly="true" />
+<strict-Transport-Security max-age="00:30:00" includeSubdomains="true" httpsOnly="true"/>
+<strict-Transport-Security max-age="365" includeSubdomains="true" httpsOnly="true" preload="true"/>
+```
 
 [[NWebsec.Owin]]: Register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseHsts(options => options.MaxAge(days:30).IncludeSubdomains());
-	    //app.UseHsts(options => options.MaxAge(days:365).IncludeSubdomains().Preload());
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseHsts(options => options.MaxAge(days:30).IncludeSubdomains());
+    //app.UseHsts(options => options.MaxAge(days:365).IncludeSubdomains().Preload());
+}
+```
 
 ----
 # X-Content-Type-Options
@@ -82,21 +92,27 @@ There are two settings:
 
 In web.config:
 
-	<x-Content-Type-Options enabled="false"/>
+```xml
+<x-Content-Type-Options enabled="false"/>
+```
 
 [[NWebsec.Owin]]: Register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseXContentTypeOptions();
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseXContentTypeOptions();
+}
+```
 
 Or as an MVC attribute (which defaults to true):
 
-	[XContentTypeOptions]
-	[XContentTypeOptions(Enabled = false)]
+```
+[XContentTypeOptions]
+[XContentTypeOptions(Enabled = false)]
+```
 
 The header is omitted for redirects.
 ----
@@ -110,21 +126,27 @@ There are two settings:
 
 In web.config:
 
-	<x-Download-Options enabled="false"/>
+```xml
+<x-Download-Options enabled="false"/>
+```
 
 [[NWebsec.Owin]]: Register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseXDownloadOptions();
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseXDownloadOptions();
+}
+```
 
 Or as an MVC attribute (which defaults to true):
 
-	[XDownloadOptions]
-	[XDownloadOptions(Enabled = false)]
+```c#
+[XDownloadOptions]
+[XDownloadOptions(Enabled = false)]
+```
 
 The header is omitted for redirects.
 ----
@@ -145,21 +167,27 @@ There are two configuration options
 
 In web.config:
 
-	<x-XSS-Protection policy="FilterEnabled" blockMode="true"/>
-	<x-XSS-Protection policy="FilterDisabled" />
+```xml
+<x-XSS-Protection policy="FilterEnabled" blockMode="true"/>
+<x-XSS-Protection policy="FilterDisabled" />
+```
 
 [[NWebsec.Owin]]: Register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseXXssProtection(options => options.EnabledWithBlockMode());
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseXXssProtection(options => options.EnabledWithBlockMode());
+}
+```
 
 Or as an MVC attribute, defaults to "FilterDisabled" blockMode="true":
 
-	[XXssProtection]
-	[XXssProtection(Policy = XXssProtectionPolicy.Disabled)]
+```c#
+[XXssProtection]
+[XXssProtection(Policy = XXssProtectionPolicy.Disabled)]
+```
 
 The header is omitted for redirects and static content.

@@ -5,11 +5,15 @@ First, you need to add NWebsec to your application. The easiest way to do this w
 
 For an MVC3/4/5 app:
 
-    Install-Package NWebsec.Mvc
+```powershell
+Install-Package NWebsec.Mvc
+```
 
 For non-MVC apps use the following:
 
-    Install-Package NWebsec
+```powershell
+Install-Package NWebsec
+```
 
 Alternatively, you can get the latest version of the assemblies under [releases](https://github.com/NWebsec/NWebsec/releases) if you want to add them by hand. In that case, refer to [[Configuration]] to also edit the configuration by hand. 
 
@@ -23,36 +27,40 @@ Unless your application needs to redirect users to arbitrary sites on the intern
 
 So, for an application running over http the following is a reasonable starting point for your web.config:
 
-	<configuration>
-	...
-	  <nwebsec>
-	    <httpHeaderSecurityModule xmlns="http://nwebsec.com/HttpHeaderSecurityModuleConfig.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="NWebsecConfig/HttpHeaderSecurityModuleConfig.xsd">
-	      <redirectValidation enabled="true" />
-	      <securityHttpHeaders>
-	        <x-Frame-Options policy="Deny"/>
-	        <x-Content-Type-Options enabled="true" />
-	      </securityHttpHeaders>
-	    </httpHeaderSecurityModule>
-	  </nwebsec>
-	...
-	</configuration>
+```xml
+<configuration>
+...
+  <nwebsec>
+    <httpHeaderSecurityModule xmlns="http://nwebsec.com/HttpHeaderSecurityModuleConfig.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="NWebsecConfig/HttpHeaderSecurityModuleConfig.xsd">
+      <redirectValidation enabled="true" />
+      <securityHttpHeaders>
+        <x-Frame-Options policy="Deny"/>
+        <x-Content-Type-Options enabled="true" />
+      </securityHttpHeaders>
+    </httpHeaderSecurityModule>
+  </nwebsec>
+...
+</configuration>
+```
 
 If your site is served over https, you'd also want to include the Strict-Transport-Security header, as such (note that the browser will load all content over https for the entire domain when the header is used):
 
-	<configuration>
-	...
-	  <nwebsec>
-	    <httpHeaderSecurityModule xmlns="http://nwebsec.com/HttpHeaderSecurityModuleConfig.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="NWebsecConfig/HttpHeaderSecurityModuleConfig.xsd">
-	      <redirectValidation enabled="true" />
-	      <securityHttpHeaders>
-	        <x-Frame-Options policy="Deny"/>
-	        <strict-Transport-Security max-age="365" />
-	        <x-Content-Type-Options enabled="true" />
-	      </securityHttpHeaders>
-	    </httpHeaderSecurityModule>
-	  </nwebsec>
-	...
-	</configuration>
+```xml
+<configuration>
+...
+  <nwebsec>
+    <httpHeaderSecurityModule xmlns="http://nwebsec.com/HttpHeaderSecurityModuleConfig.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="NWebsecConfig/HttpHeaderSecurityModuleConfig.xsd">
+      <redirectValidation enabled="true" />
+      <securityHttpHeaders>
+        <x-Frame-Options policy="Deny"/>
+        <strict-Transport-Security max-age="365" />
+        <x-Content-Type-Options enabled="true" />
+      </securityHttpHeaders>
+    </httpHeaderSecurityModule>
+  </nwebsec>
+...
+</configuration>
+```
 
 *Note!* If users can log into you application, you should always run it over https to keep your users safe!
 
@@ -64,5 +72,3 @@ NWebsec lets you add other security headers as well, but these are more tightly 
 See [[Configuring Content Security Policy]] to learn how to enable CSP, this is where the real job starts. Good luck! :)
 
 Note also that security headers can be enabled through MVC attributes, refer to [[NWebsec.Mvc]] for details.
-
--

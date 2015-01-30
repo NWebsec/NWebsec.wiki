@@ -25,11 +25,13 @@ There are two ways to enable the cache control headers:
 
 In web.config:
 
-	<nwebsec>
-	    <httpHeaderSecurityModule >
-	        <setNoCacheHttpHeaders enabled="true" />
-	    </httpHeaderSecurityModule >
-	</nwebsec>
+```xml
+<nwebsec>
+    <httpHeaderSecurityModule >
+        <setNoCacheHttpHeaders enabled="true" />
+    </httpHeaderSecurityModule >
+</nwebsec>
+```
 
 *Important note!*
 Enabling the no cache headers in config is a point of no return, as of NWebsec 3.0.0. This is by design after the PreSendRequestHeaders event was [deprecated by MSFT](http://www.asp.net/aspnet/overview/web-development-best-practices/what-not-to-do-in-aspnet,-and-what-to-do-instead#presend). If you want to enable these headers globally for your app but make exceptions for some of your controllers/actions, use a global MVC filter instead, as per the following example.
@@ -37,9 +39,11 @@ Enabling the no cache headers in config is a point of no return, as of NWebsec 3
 
 Or as an MVC filter:
 
-	public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-	{
-	    filters.Add(new SetNoCacheHttpHeadersAttribute());
-	}
+```c#
+public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+{
+    filters.Add(new SetNoCacheHttpHeadersAttribute());
+}
+```
 
 You can also set the attribute on controllers and actions, see [[NWebsec.Mvc]].

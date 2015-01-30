@@ -32,13 +32,13 @@ CSP 2 also introduces script and style hashes and nonces. You'll find a good wri
 
 To use a directive, it must be configured with at least one source. The standard specifies some special sources.
 * 'none' — No content of this type is allowed
-** Supported by all directives
+  * Supported by all directives
 * 'self' — Content of this type can only be loaded from the same origin (no content from other sites)
-** Supported by all directives
+  * Supported by all directives
 * 'unsafe-inline' — Allows unsafe inline content.
-** Supported by style-src (inline css) and script-src (inline script)
+  * Supported by style-src (inline css) and script-src (inline script)
 * 'unsafe-eval' — Allows script functions considered unsafe (such as eval())
-** Supported by script-src
+  * Supported by script-src
 You can also specify your own sources, in various formats specified by the [url:standard|http://www.w3.org/TR/CSP/#source-list]. Here are a few examples.
 * * — Allow content from anywhere
 * https: — Scheme only, load only content served over https
@@ -56,10 +56,12 @@ NWebsec 2.0.0 introduces a built-in CSP report handler, so you don't need to imp
 
 When a CSP report is received, NWebsec raises an event. You can handle these events by adding the following code to global.asax
 
-	protected void NWebsecHttpHeaderSecurityModule_CspViolationReported(object sender, CspViolationReportEventArgs e)
-	{
-	    var report = e.ViolationReport;
-	}
+```c#
+protected void NWebsecHttpHeaderSecurityModule_CspViolationReported(object sender, CspViolationReportEventArgs e)
+{
+    var report = e.ViolationReport;
+}
+```
 
 You'd probably want to log the violation to keep track of what's going on in your web application.
 
@@ -71,113 +73,130 @@ NWebsec lets you configure these headers independently so you can use one or the
 ## Configuring CSP through web.config
 You need to enable CSP,  and can specify whether to also emit any of the non-standard headers. Here's the relevant configuration line from the NWebsec [[Configuration]]: 
 
-	<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+```xml
+<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+```
 
 To use the report only header, you can use:
 
-	<content-Security-Policy-Report-Only enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+```xml
+<content-Security-Policy-Report-Only enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+```
 
 You configure directives like you do for `<content-Security-Policy>`.
 ## Directives in web.config
 CSP defines a list of directives, where each directive has a list with one or more source definitions, the configuration example includes common directives:
 
-	<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
-	  <default-src self="true"/>
-	  <script-src self="true">
-	    <add source="nwebsec.codeplex.com" />
-	    <add source="scripts.nwebsec.com" />
-	  </script-src>
-	  <style-src unsafeInline="false" self="true" />
-	  <img-src self="true">
-	    <add source="images.nwebsec.com"/>
-	  </img-src>
-	  <object-src none="true" />
-	  <media-src none="true" />
-	  <frame-src none="true" />
-	  <font-src none="true" />
-	  <connect-src none="true" />
-	  <frame-ancestors none="true" />
-	  <report-uri enableBuiltinHandler="true"/>
-	</content-Security-Policy>
+```xml
+<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+  <default-src self="true"/>
+  <script-src self="true">
+    <add source="nwebsec.codeplex.com" />
+    <add source="scripts.nwebsec.com" />
+  </script-src>
+  <style-src unsafeInline="false" self="true" />
+  <img-src self="true">
+    <add source="images.nwebsec.com"/>
+  </img-src>
+  <object-src none="true" />
+  <media-src none="true" />
+  <frame-src none="true" />
+  <font-src none="true" />
+  <connect-src none="true" />
+  <frame-ancestors none="true" />
+  <report-uri enableBuiltinHandler="true"/>
+</content-Security-Policy>
+```
 
 This config would give you the header:
 
 >Content-Security-Policy: default-src 'self'; script-src 'self' nwebsec.codeplex.com scripts.nwebsec.com; object-src 'none'; style-src 'self'; img-src 'self' images.nwebsec.com; media-src 'none'; frame-src 'none'; font-src 'none'; connect-src 'none'; frame-ancestors 'none'; report-uri /WebResource.axd?cspReport=true
 
 ## Sources in web.config
-Each directive can have one or more sources. The special CSP sources are configured through attributes, while custom sources are added to a source collection. Here's an example Where the script-src directive is configured with the special 'self' source, and two custom sources:
+Each directive can have one or more sources. The special CSP sources are configured through attributes, while custom sources are added to a source collection. Here's an example where the script-src directive is configured with the special 'self' source, and two custom sources:
 
-	<script-src self="true">
-	  <add source="nwebsec.codeplex.com" />
-	  <add source="scripts.nwebsec.com" />
-	</script-src>
+```xml
+<script-src self="true">
+  <add source="nwebsec.codeplex.com" />
+  <add source="scripts.nwebsec.com" />
+</script-src>
+```
 
 Here's an example where the special sources 'unsafe-eval' and 'unsafe-inline' are enabled for the script-src directive (use with caution, this will effectively disable the XSS protection):
 
-	<script-src unsafeEval="true" unsafeInline="true" />
+```xml
+<script-src unsafeEval="true" unsafeInline="true" />
+```
 
 ## Configuring CSP middleware
 The [[NWebsec.Owin]] package includes CSP middleware. Here's an example of how you register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseCsp(options => options
-	        .DefaultSources(s => s.Self())
-	        .ScriptSources(s => s.Self().CustomSources("scripts.nwebsec.com"))
-	        .ReportUris(r => r.Uris("/report")));
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseCsp(options => options
+        .DefaultSources(s => s.Self())
+        .ScriptSources(s => s.Self().CustomSources("scripts.nwebsec.com"))
+        .ReportUris(r => r.Uris("/report")));
 
-	        app.UseCspReportOnly(options => options
-	            .DefaultSources(s => s.Self())
-	            .ImageSources(s => s.None()));
+        app.UseCspReportOnly(options => options
+            .DefaultSources(s => s.Self())
+            .ImageSources(s => s.None()));
 	}
+```
 
 ## Script and style nonces through HtmlHelpers
 The [[NWebsec.Mvc]] package includes HtmlHelpers to add CSP 2 script and style nonces to allow inline scripts/styles. The helpers will output the complete nonce-attribute. Here is an example of usage:
 
-	<script @Html.CspScriptNonce()>document.write("Hello world")</script>
-	<style @Html.CspStyleNonce()>
-	   h1 {
-	          font-size: 10em;
-	        }
-	</style>
+```c#
+<script @Html.CspScriptNonce()>document.write("Hello world")</script>
+<style @Html.CspStyleNonce()>
+   h1 {
+          font-size: 10em;
+        }
+</style>
+```
 
 ## Configuring CSP through MVC attributes
 The [[NWebsec.Mvc]] package also provides MVC attributes to configure the security headers. The CSP policy defined by the MVC attributes are overridden per directive, this aligns with how this works in the web.config. That means that you define your baseline policy in web.config, CSP middleware or through global filters, and you can easily override a particular directive on a controller or action.
 
 Here's an example. You can e.g. enable CSP, and register a directive as global filters:
 
-	public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-	        {
-	            filters.Add(new CspAttribute());
-	            filters.Add(new CspDefaultSrcAttribute { Self = Source.Enable });
-	        }
+```c#
+public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+{
+    filters.Add(new CspAttribute());
+    filters.Add(new CspDefaultSrcAttribute { Self = Source.Enable });
+}
+```
 
 And consider the following controller:
 
-    [CspScriptSrc(Self = Source.Enable, CustomSources = "scripts.nwebsec.codeplex.com")]
-    public class HomeController : Controller
+```c#
+[CspScriptSrc(Self = Source.Enable, CustomSources = "scripts.nwebsec.codeplex.com")]
+public class HomeController : Controller
+{
+    public ActionResult Index()
     {
-        public ActionResult Index()
-        {
-            return View("Index");
-        }
-
-        [CspDefaultSrc(CustomSources = "nwebsec.codeplex.com")]
-        public ActionResult Index2()
-        {
-            return View("Index");
-        }
-
-        [CspDefaultSrc(CustomSources = "stuff.nwebsec.codeplex.com")]
-        [CspScriptSrc(CustomSources = "scripts.nwebsec.codeplex.com ajax.googleapis.com")]
-        public ActionResult Index3()
-        {
-            return View("Index");
-        }
+        return View("Index");
     }
 
+    [CspDefaultSrc(CustomSources = "nwebsec.codeplex.com")]
+    public ActionResult Index2()
+    {
+        return View("Index");
+    }
+
+    [CspDefaultSrc(CustomSources = "stuff.nwebsec.codeplex.com")]
+    [CspScriptSrc(CustomSources = "scripts.nwebsec.codeplex.com ajax.googleapis.com")]
+    public ActionResult Index3()
+    {
+        return View("Index");
+    }
+}
+```
 The index action will inherit the global attribute as well as the attribute set on the controller, which yields this header:
  
 >Content-Security-Policy: default-src 'self'; script-src 'self' scripts.nwebsec.codeplex.com
@@ -192,8 +211,12 @@ The index3 action also inherits all directives, thus giving us this header:
 
 To have a directive completely removed, disable it as such:
 
-	[CspScriptSrc(Enabled = false)]
+```c#
+[CspScriptSrc(Enabled = false)]
+```
 
 You can also disable CSP altogether:
 
-	[Csp(Enabled = false)]
+```c#
+[Csp(Enabled = false)]
+```

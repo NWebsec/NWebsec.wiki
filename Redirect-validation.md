@@ -18,27 +18,31 @@ Redirect validation is slightly opportunistic as of NWebsec 3.0.0, as it's execu
 
 [[NWebsec.Owin]] lets you do the same with a single line in your OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseRedirectValidation();
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseRedirectValidation();
+}
+```
 
 This configuration will validate all HTTP responses with a status code of 3xx, except 304 (Not Modified). Redirects to relative URIs are allowed, as well as redirects to the same site — meaning the same scheme/host/port. Redirects to other destinations will trigger a _RedirectValidationException_, terminating the response.
 
 Web applications often redirect users from HTTP to HTTPS, this must be explicitly allowed. If the site is running on a non-default HTTPS port, one or more port numbers must be configured. Alslo, if your application needs to redirect to other sites they can be added to a whitelist in config, as such:
 
-	<nwebsec>
-	    <httpHeaderSecurityModule>
-	        <redirectValidation enabled="true">
-	        <allowSameHostRedirectsToHttps enabled="true" />
-	        <!--<allowSameHostRedirectsToHttps enabled="true" httpsPorts="4567, 7654"/>-->
-	            <add allowedDestination="http://www.nwebsec.com/"/>
-	            <add allowedDestination="https://www.google.com/accounts/"/>
-	        </redirectValidation>
-	    </httpHeaderSecurityModule>
-	</nwebsec>
+```xml
+<nwebsec>
+    <httpHeaderSecurityModule>
+        <redirectValidation enabled="true">
+        <allowSameHostRedirectsToHttps enabled="true" />
+        <!--<allowSameHostRedirectsToHttps enabled="true" httpsPorts="4567, 7654"/>-->
+            <add allowedDestination="http://www.nwebsec.com/"/>
+            <add allowedDestination="https://www.google.com/accounts/"/>
+        </redirectValidation>
+    </httpHeaderSecurityModule>
+</nwebsec>
+```
 
 For [[NWebsec.Owin]] your startup class would look like:
 

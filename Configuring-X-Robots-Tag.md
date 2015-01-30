@@ -28,33 +28,39 @@ There are several ways to enable the X-Robots-Tag header:
 
 For [[NWebsec]] you can enable it in web.config (_enabled_ and at least one directive must be true):
 
-	<nwebsec>
-	    <httpHeaderSecurityModule>
-	        <x-Robots-Tag enabled="true"
-	                       noIndex="true"
-	                       noFollow="false"
-	                       noArchive="false"
-	                       noOdp="false"
-	                       noSnippet="false"
-	                       noImageIndex="false"
-	                       noTranslate="false"/>
-	    </httpHeaderSecurityModule>
-	</nwebsec>
+```xml
+<nwebsec>
+    <httpHeaderSecurityModule>
+        <x-Robots-Tag enabled="true"
+                       noIndex="true"
+                       noFollow="false"
+                       noArchive="false"
+                       noOdp="false"
+                       noSnippet="false"
+                       noImageIndex="false"
+                       noTranslate="false"/>
+    </httpHeaderSecurityModule>
+</nwebsec>
+```
 
 For [[NWebsec.Owin]], you register the middleware in the OWIN startup class:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseXRobotsTag(options => options.NoIndex().NoFollow());
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseXRobotsTag(options => options.NoIndex().NoFollow());
+}
+```
 
 [[NWebsec.Mvc]] lets you register an MVC filter:
 
-	public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-	{
-	    filters.Add(new XRobotsTagAttribute() { NoIndex = true, NoFollow = true });
-	}
+```c#
+public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+{
+    filters.Add(new XRobotsTagAttribute() { NoIndex = true, NoFollow = true });
+}
+```
 
 You can also set the attribute on controllers and actions, see [[NWebsec.Mvc]] for details.

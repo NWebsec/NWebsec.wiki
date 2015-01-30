@@ -12,21 +12,25 @@ NWebsec.Mvc will disable the MVC version header programatically (through a [PreA
 
 The NWebsec package will add the following to your web.config to get rid of the AspNet version header:
 
-	<system.web>
-	  <httpRuntime enableVersionHeader="false"/>
-	</system.web>
+```xml
+<system.web>
+  <httpRuntime enableVersionHeader="false"/>
+</system.web>
+```
 
 The *X-Powered-By: ASP.NET* header is actually added by the IIS itself. Unfortunately, it doesn't exist in the header collection when any of the ASP.NET events fire in the processing pipeline. To get rid of the *X-Powered-By: ASP.NET* header, NWebsec will add the following to your web.config. This will clear the list of headers added by IIS (except the Server header).
 
-	<configuration>
-	   <system.webServer>
-	      <httpProtocol>
-	         <customHeaders>
-	            <clear />
-	         </customHeaders>
-	      </httpProtocol>
-	   </system.webServer>
-	</configuration>
+```xml
+<configuration>
+   <system.webServer>
+      <httpProtocol>
+         <customHeaders>
+            <clear />
+         </customHeaders>
+      </httpProtocol>
+   </system.webServer>
+</configuration>
+```
 
 Unfortunately, NWebsec no longer removes the "Server" header as of version 3.0. The "Server" header is added by IIS, and can only be removed by an ASP.NET application in the [PreSendRequestHeaders](http://msdn.microsoft.com/en-us/library/system.web.httpapplication.presendrequestheaders.aspx) event. However, in mid 2012 Microsoft published new guidance on [What not to do in ASP.NET, and what to do instead](http://www.asp.net/aspnet/overview/web-development-best-practices/what-not-to-do-in-aspnet,-and-what-to-do-instead), instructing developers to not use the _PreSendRequestHeaders_ event. 
 
