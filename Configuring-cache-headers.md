@@ -8,8 +8,8 @@ You can read an excellent write-up on the issues related to browser cache and hi
 
 To instruct the browser to reload pages when the user is navigating with the back and forward buttons you can configure NWebsec to set the following headers: 
 
->Cache-Control: no-cache, no-store, must-revalidate
->Expires: -1
+>Cache-Control: no-cache, no-store, must-revalidate  
+>Expires: -1  
 >Pragma: no-cache
 
 NWebsec will not add these headers for content that typically should be cached:
