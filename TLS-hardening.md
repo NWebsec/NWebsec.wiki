@@ -1,4 +1,3 @@
-# The TLS hardening startup task
 The TLS hardening startup task will configure Azure instances according to the latest recommendations at [SSL Labs](http://www.ssllabs.com). The startup task will reboot the instances if the TLS configuration is updated, so the provisioning time for new Azure instances will increase. Note that the startup task does this intelligently and reboots only if a configuration change is needed, so redeploying an application will not trigger a reboot.
 
 You can use the startup task for Azure instances running Guest OS version 2 or newer.
