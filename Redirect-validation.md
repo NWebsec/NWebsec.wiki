@@ -6,13 +6,15 @@ The proper remedy for unvalidated redirects lie in the code. Whenever an applica
 Redirect validation is slightly opportunistic as of NWebsec 3.0.0, as it's executed in the HttpApplication.EndRequest Event. In most cases, the redirect validation exception will be thrown before the request headers are sent to the client. However, doing e.g. a `Response.Flush()` in a handler will send the headers to the client immediately - before the EndRequest event fires. An exception will be thrown in any case if a non-whitelisted redirect is detected.
 
 ## Configuring redirect validation
-[[NWebsec] lets you enable redirect validation in its simplest form with a single line of config:
+[[NWebsec]] lets you enable redirect validation in its simplest form with a single line of config:
 
-	<nwebsec>
-	    <httpHeaderSecurityModule>
-	        <redirectValidation enabled="true">
-	    </httpHeaderSecurityModule>
-	</nwebsec>
+```xml
+<nwebsec>
+    <httpHeaderSecurityModule>
+        <redirectValidation enabled="true">
+    </httpHeaderSecurityModule>
+</nwebsec>
+```
 
 [[NWebsec.Owin]] lets you do the same with a single line in your OWIN startup class:
 
@@ -40,14 +42,16 @@ Web applications often redirect users from HTTP to HTTPS, this must be explicitl
 
 For [[NWebsec.Owin]] your startup class would look like:
 
-	using NWebsec.Owin;
-	...
-	public void Configuration(IAppBuilder app)
-	{
-	    app.UseRedirectValidation(options =>
-	        options.AllowedDestinations("http://www.nwebsec.com/", "https://www.google.com/accounts/")
-	               .AllowSameHostRedirectsToHttps());
-	}
+```c#
+using NWebsec.Owin;
+...
+public void Configuration(IAppBuilder app)
+{
+    app.UseRedirectValidation(options =>
+        options.AllowedDestinations("http://www.nwebsec.com/", "https://www.google.com/accounts/")
+               .AllowSameHostRedirectsToHttps());
+}
+```
 
 In addition to same site redirects, this would allow redirects to anywhere on *http://www.nwebsec.com/* as well as *https://www.google.com/accounts/* and subpaths. Redirects to other destinations will trigger an exception.
 
