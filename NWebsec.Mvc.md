@@ -13,7 +13,7 @@ NWebsec.Mvc depends on the NWebsec package, which includes the HttpHeaderModule.
 
 This gives a fair amount of flexibility. Do your stuff in config or in MVC, or both. You decide!
 
-# The attributes
+## The attributes
 Most elements from the [[Configuration]] have an MVC attribute counterpart, see [[Configuring security headers]] to learn what their settings are.
 
 The Content Security Policy attributes are a bit special, see [[Configuring Content Security Policy]] for details. 
