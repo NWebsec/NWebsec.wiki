@@ -1,14 +1,20 @@
+This is documentation for NWebsec 4.x, you can find older versions of this document here: [[Configuring Content Security Policy 3.x]]
+
+Consult [[Breaking Changes]] if you're upgrading to the NWebsec 4.x packages.
+
 Content-Security-Policy (CSP) provides a safety net for injection attacks by specifying a whitelist from where various content in a webpage can be loaded from.
 
 If you're unfamiliar with CSP you should read [An Introduction to Content Security Policy](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) by Mike West, one of the Chrome developers. You'll also find information about CSP on the [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Security/CSP).
  
 At the time of writing, CSP 1.0 is supported by most major browsers (Opera/Chrome/Firefox/Safari). Internet Explorer CSP support is lacking for now, but they're [working on it](https://status.modern.ie/contentsecuritypolicy?term=content).
 
+Chrome and Firefox have partial support for CSP Level 2.
+
 A page's content security policy is set through the following headers:
 * **Content-Security-Policy** and **Content-Security-Policy-Report-Only**
 
 ## CSP support in NWebsec
-As of version 2.0.0 NWebsec emits the **Content-Security-Policy** header — with the option to also emit the now deprecated **X-Content-Security-Policy** and/or **X-WebKit-CSP** headers. 
+NWebsec emits the **Content-Security-Policy** header, but no longer supports the deprecated **X-Content-Security-Policy** and/or **X-WebKit-CSP** headers. 
 
 You should read this entire article to understand how CSP configuration is inherited and/or overridden in NWebsec. We'll start with a general introduction, and then move on to the configuration section and the MVC attributes.
 
@@ -23,10 +29,15 @@ NWebsec emits the CSP header if CSP is enabled and one or more directives are co
 * frame-src
 * font-src
 * connect-src
+* sandbox (optional to implement)
 * report-uri — Specifies where CSP violations can be reported
 
-[CSP level 2](http://www.w3.org/TR/CSP2/) adds quite a few new directives over these, currently supported by NWebsec (and Firefox) is:
+[CSP level 2](http://www.w3.org/TR/CSP2/) adds quite a few new directives over these, currently supported by NWebsec are:
 * frame-ancestors
+* base-uri
+* child-src
+* form-action
+* sandbox (no longer optional)
 
 CSP 2 also introduces script and style hashes and nonces. You'll find a good write-up on this on the [Mozilla blog](https://blog.mozilla.org/security/2014/10/04/csp-for-the-web-we-have/). NWebsec supports script and style nonces as of version 3.2.0.
 
@@ -46,6 +57,8 @@ You can also specify your own sources, in various formats specified by the [url:
 * www.nwebsec.com:81 — You can specify a port number
 * https://www.nwebsec.com — You can of specify an absolute URI for a host (path has no effect though)
 NWebsec validates the configured sources and will let you know if something is wrong.
+
+CSP 2 specifies support for internationalized domain names in custom sources.
 
 ### The built-in report handler
 If you configure the report-uri directive, the browser will report CSP violations to that URI (as JSON). The CSP standard includes an example of a [CSP violation report](http://www.w3.org/TR/CSP/#sample-violation-report). There are two things that make it a bit cumbersome to deal with these reports.
@@ -71,16 +84,16 @@ The CSP standard actually defines two headers: Content-Security-Policy and Conte
 NWebsec lets you configure these headers independently so you can use one or the other, or both.
 
 ### Configuring CSP through web.config
-You need to enable CSP,  and can specify whether to also emit any of the non-standard headers. Here's the relevant configuration line from the NWebsec [[Configuration]]: 
+You need to enable CSP, here's the relevant configuration line from the NWebsec [[Configuration]]: 
 
 ```xml
-<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+<content-Security-Policy enabled="true">
 ```
 
 To use the report only header, you can use:
 
 ```xml
-<content-Security-Policy-Report-Only enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+<content-Security-Policy-Report-Only enabled="true">
 ```
 
 You configure directives like you do for `<content-Security-Policy>`.
@@ -88,7 +101,7 @@ You configure directives like you do for `<content-Security-Policy>`.
 CSP defines a list of directives, where each directive has a list with one or more source definitions, the configuration example includes common directives:
 
 ```xml
-<content-Security-Policy enabled="true" x-Content-Security-Policy-Header="true" x-WebKit-CSP-Header="false">
+<content-Security-Policy enabled="true">
   <default-src self="true"/>
   <script-src self="true">
     <add source="nwebsec.codeplex.com" />
@@ -168,14 +181,14 @@ Here's an example. You can e.g. enable CSP, and register a directive as global f
 public static void RegisterGlobalFilters(GlobalFilterCollection filters)
 {
     filters.Add(new CspAttribute());
-    filters.Add(new CspDefaultSrcAttribute { Self = Source.Enable });
+    filters.Add(new CspDefaultSrcAttribute { Self = true });
 }
 ```
 
 And consider the following controller:
 
 ```c#
-[CspScriptSrc(Self = Source.Enable, CustomSources = "scripts.nwebsec.codeplex.com")]
+[CspScriptSrc(Self = true, CustomSources = "scripts.nwebsec.codeplex.com")]
 public class HomeController : Controller
 {
     public ActionResult Index()

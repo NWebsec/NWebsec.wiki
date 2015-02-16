@@ -1,4 +1,10 @@
-This is the documentation for NWebsec 3.x, you're strongly advised to upgrade if you're running an older version. If you're still running NWebsec 2.x you'll find the documentation [here](https://nwebsec.codeplex.com/wikipage?title=Configuration&version=16). If you upgrade from version 2.x to 3.x, note that the `<suppressVersionHttpHeaders>` configuration setting is no longer supported.
+This is the documentation for NWebsec 4.x web.config.
+
+Those running an older versions should consult [[Breaking changes]] before upgrading major versions and can find old versions of this document here: [[Configuration 3.x]].
+
+You're strongly advised to upgrade if you're still running NWebsec 2.x, as you can run into issues with async requests due to changes in ASP.NET.
+
+## Web.config
 
 Only the most basic configuration is added to web.config when installing the NWebsec library with the NuGet package manager. Here's an example of what's added to web.config:
 
@@ -6,7 +12,7 @@ Only the most basic configuration is added to web.config when installing the NWe
 <configuration>
   <configSections>
     <sectionGroup name="nwebsec">
-      <section name="httpHeaderSecurityModule" type="NWebsec.Modules.Configuration.HttpHeaderSecurityConfigurationSection, NWebsec, Version=3.2.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" requirePermission="false" />
+      <section name="httpHeaderSecurityModule" type="NWebsec.Modules.Configuration.HttpHeaderSecurityConfigurationSection, NWebsec, Version=4.0.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" requirePermission="false" />
     </sectionGroup>
   </configSections>
 
@@ -76,9 +82,7 @@ For the curious, here's a complete configuration section with all headers disabl
         <x-Content-Type-Options enabled="false" />
         <x-Download-Options enabled="false" />
         <x-XSS-Protection policy="Disabled" blockMode="true" />
-        <content-Security-Policy enabled="false" 
-                                 x-Content-Security-Policy-Header="false"
-                                 x-WebKit-CSP-Header="false">
+        <content-Security-Policy enabled="false">
           <default-src self="true"/>
           <script-src self="true">
             <add source="nwebsec.codeplex.com" />
@@ -94,12 +98,14 @@ For the curious, here's a complete configuration section with all headers disabl
           <font-src none="true" />
           <connect-src none="true" />
           <frame-ancestors none="true" />
+          <base-uri self="true"/>
+          <child-src self="true"/>
+          <form-action self="true"/>
+          <sandbox allow-scripts="true"/>
           <report-uri enableBuiltinHandler="true"/>
         </content-Security-Policy>
         <!-- This section works exactly like "x-Content-Security-Policy", but will output report-only headers instead. -->
-        <content-Security-Policy-Report-Only enabled="false" 
-                                             x-Content-Security-Policy-Header="false" 
-                                             x-WebKit-CSP-Header="false">
+        <content-Security-Policy-Report-Only enabled="false">
           <default-src self="true" />
           <script-src unsafeEval="true" unsafeInline="true" />
           <report-uri>
