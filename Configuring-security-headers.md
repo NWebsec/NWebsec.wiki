@@ -59,7 +59,6 @@ There are four configuration options, as well as a list of certs to pin and/or a
 
 The following examples assume that we supply the pinning values: n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE= and d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=
 
-Public-Key-Pins: max-age=1;includeSubdomains;pin-sha256="n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE=";pin-sha256="d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=";report-uri="https://report.nwebsec.com/"
 | Configuration | Resulting header|
 | ---- | ---- |
 | max-age="00:00:00" | Public-Key-Pins: max-age=0 |
@@ -93,7 +92,7 @@ using NWebsec.Owin;
 ...
 public void Configuration(IAppBuilder app)
 {
-    app.UseHpkpReportOnly(options => options
+    app.UseHpkp(options => options
         .MaxAge(seconds: 20)
         .Sha256Pins("d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=")
         .PinCertificate("FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF")
