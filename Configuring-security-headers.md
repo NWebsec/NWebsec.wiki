@@ -63,7 +63,7 @@ The following examples assume that we supply the pinning values: n3dNcH43TClpDuy
 | ---- | ---- |
 | max-age="00:00:00" | Public-Key-Pins: max-age=0 |
 | max-age="12:00:00" | Public-Key-Pins: max-age=43200;pin-sha256="n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE=";pin-sha256="d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=" |
-| max-age="365" includeSubdomains="true" | Public-Key-Pins: max-age=31536000;includeSubDomains;pin-sha256="n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE=";pin-sha256="d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=" |
+| max-age="365" includeSubdomains="true" | Public-Key-Pins: max-age=31536000;includeSubdomains;pin-sha256="n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE=";pin-sha256="d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=" |
 | max-age="365" includeSubdomains="true" report-uri="https://report.nwebsec.com/ | Public-Key-Pins: max-age=1;includeSubdomains;pin-sha256="n3dNcH43TClpDuyYl55EwbTTAuj4T7IloK4GNaH1bnE=";pin-sha256="d6qzRu9zOECb90Uez27xWltNsj0e1Md7GkYYkVoZWmM=";report-uri="https://report.nwebsec.com/" |
 
 In web.config:
