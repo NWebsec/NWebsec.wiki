@@ -12,7 +12,7 @@ Only the most basic configuration is added to web.config when installing the NWe
 <configuration>
   <configSections>
     <sectionGroup name="nwebsec">
-      <section name="httpHeaderSecurityModule" type="NWebsec.Modules.Configuration.HttpHeaderSecurityConfigurationSection, NWebsec, Version=4.0.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" requirePermission="false" />
+      <section name="httpHeaderSecurityModule" type="NWebsec.Modules.Configuration.HttpHeaderSecurityConfigurationSection, NWebsec, Version=4.1.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" requirePermission="false" />
     </sectionGroup>
   </configSections>
 
@@ -21,7 +21,7 @@ Only the most basic configuration is added to web.config when installing the NWe
   </system.web>
   <system.webServer>
     <modules>
-      <add name="NWebsecHttpHeaderSecurityModule" type="NWebsec.Modules.HttpHeaderSecurityModule, NWebsec, Version=3.2.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" />
+      <add name="NWebsecHttpHeaderSecurityModule" type="NWebsec.Modules.HttpHeaderSecurityModule, NWebsec, Version=4.1.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" />
     </modules>
     <httpProtocol>
       <customHeaders>
@@ -79,6 +79,14 @@ For the curious, here's a complete configuration section with all headers disabl
                                    includeSubdomains="true"
                                    httpsOnly="true"
                                    preload="false" />
+        <!--<public-Key-Pins max-age="00:00:10">
+          <certificates>
+            <add thumbprint="cert thumbprint" storeName="Root" />
+          </certificates>
+          <pins>
+            <add pin="Base64 pin"/>
+          </pins>
+        </public-Key-Pins>-->
         <x-Content-Type-Options enabled="false" />
         <x-Download-Options enabled="false" />
         <x-XSS-Protection policy="Disabled" blockMode="true" />
@@ -101,7 +109,10 @@ For the curious, here's a complete configuration section with all headers disabl
           <base-uri self="true"/>
           <child-src self="true"/>
           <form-action self="true"/>
-          <sandbox allow-scripts="true"/>
+          <sandbox enabled="true"/>
+          <plugin-types>
+            <add media-type="application/pdf"/>
+          </plugin-types>
           <report-uri enableBuiltinHandler="true"/>
         </content-Security-Policy>
         <!-- This section works exactly like "x-Content-Security-Policy", but will output report-only headers instead. -->
@@ -125,7 +136,7 @@ If your application is running in Classic Pipeline Mode (as opposed to [Integrat
 ```xml
 <system.web>
   <httpModules>
-    <add name="NWebsecHttpHeaderSecurityModule" type="NWebsec.Modules.HttpHeaderSecurityModule, NWebsec, Version=3.0.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" />
+    <add name="NWebsecHttpHeaderSecurityModule" type="NWebsec.Modules.HttpHeaderSecurityModule, NWebsec, Version=4.1.0.0, Culture=neutral, PublicKeyToken=3613da5f958908a1" />
   </httpModules>
 </system.web>
 ```

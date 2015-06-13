@@ -19,5 +19,4 @@ Supported security headers are:
 * X-Download-Options
 * X-XSS-Protection
 * Content-Security-Policy / Content-Security-Policy-Report-Only
-  * X-Content-Security-Policy / X-Content-Security-Policy-Report-Only
-  * X-WebKit-CSP / X-WebKit-CSP-Report-Only
+* Public-Key-Pins / Public-Key-Pins-Report-Only
