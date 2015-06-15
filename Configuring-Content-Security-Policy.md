@@ -160,7 +160,7 @@ public void Configuration(IAppBuilder app)
 	}
 ```
 
-## Script and style nonces through HtmlHelpers
+## Configuring CSP through HtmlHelpers
 The [[NWebsec.Mvc]] package includes HtmlHelpers to add CSP 2 script and style nonces to allow inline scripts/styles. The helpers will output the complete nonce-attribute. Here is an example of usage:
 
 ```c#
@@ -170,6 +170,12 @@ The [[NWebsec.Mvc]] package includes HtmlHelpers to add CSP 2 script and style n
           font-size: 10em;
         }
 </style>
+```
+There's also a helper to output the type attribute for **object** and **embed** tags, the following example would 
+output a attribute: type="application/pdf", and "application/pdf" would be added to the CSP header's plugin-types directive.
+
+```c#
+<object data="resource" @Html.CspMediaType("application/pdf")></object> 
 ```
 
 ### Configuring CSP through MVC attributes
